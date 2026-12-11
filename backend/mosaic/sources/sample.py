@@ -232,7 +232,7 @@ def sample_positions(symbol: str) -> pd.DataFrame:
 class SampleSource(Source):
     name = "sample"
     provides = frozenset(set(DataKind) - {DataKind.IMAGERY})
-    setup_hint = "Sample data is on. Add real keys in .env and set MOSAIC_SAMPLE_DATA=false."
+    setup_hint = ""  # never shown: sample data is an opt-in mode, not a missing key
 
     @classmethod
     def enabled(cls, settings) -> bool:
