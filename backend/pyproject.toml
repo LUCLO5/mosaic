@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "mosaic-terminal"
 version = "0.1.0"
 description = "Open-source research terminal that ties market, filing, odds, satellite and broker data into one screen."
-readme = "../README.md"
 license = { text = "MIT" }
 authors = [{ name = "Lucian Lonsdale" }]
 requires-python = ">=3.11"

@@ -1,0 +1,75 @@
+name: Demo site
+
+# Rebuilds the public demo from SEC EDGAR every weekday evening and on every push to main.
+# One-time setup: Settings > Pages > Source: "GitHub Actions".
+# Optional secrets: SEC_USER_AGENT ("Your Name your@email.com") and ALPHAVANTAGE_API_KEY
+# (lets the demo include back-test statistics; raw prices are never published).
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  DEMO_SYMBOLS: AAPL,MSFT,NVDA,TSLA,IBM
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Export demo data
+        working-directory: backend
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || format('Mosaic demo builder https://github.com/{0}', github.repository) }}
+          ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
+          CACHE_PATH: /tmp/mosaic-cache.duckdb
+          ENABLE_POLYMARKET: "false"
+          ENABLE_KALSHI: "false"
+        run: |
+          pip install .
+          python -m mosaic.export_demo --symbols "$DEMO_SYMBOLS" --out ../frontend/public/data
+
+      - name: Build site
+        working-directory: frontend
+        env:
+          VITE_DEMO: "1"
+          VITE_BASE: /${{ github.event.repository.name }}/
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

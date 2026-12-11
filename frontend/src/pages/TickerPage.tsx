@@ -109,10 +109,11 @@ function NewsTile({ p }: { p: Panel }) {
 const CODES: Record<string, string> = { P: "Buy", S: "Sale", A: "Grant", M: "Exercise", F: "Tax", G: "Gift" };
 
 function InsiderTile({ p }: { p: Panel }) {
+  const span = DEMO ? "span-7" : "span-4";
   const shown = p.rows.filter((r) => r.code === "P" || r.code === "S").slice(0, 40);
   const rows = shown.length ? shown : p.rows.slice(0, 40);
   return (
-    <Tile title="Insiders" panel={p} className="span-4">
+    <Tile title="Insiders" panel={p} className={span}>
       <p className="lede">
         Last {p.summary.window_days ?? 180} days: <strong className="up">{p.summary.buyers ?? 0} buying</strong>{" "}
         ({money(s(p, "buy_value"), 0)}), <strong className="down">{p.summary.sellers ?? 0} selling</strong>{" "}
@@ -237,6 +238,61 @@ function SatelliteTile({ p, view }: { p: Panel; view: TickerView }) {
   );
 }
 
+const VERDICT: Record<string, string> = { ok: "Clear", watch: "Watch", flag: "Flag", "n/a": "No data" };
+
+function EarningsSummaryTile({ symbol }: { symbol: string }) {
+  const { data, error } = useAsync(() => api.earnings(symbol), [symbol]);
+  return (
+    <section className="tile span-5" aria-label="Earnings quality">
+      <header>
+        <h2>Earnings quality</h2>
+        {data && <span className="provenance">FY ending {day(data.report.fiscal_end)}</span>}
+      </header>
+      <div className="body">
+        {error && <Empty>{error}</Empty>}
+        {data && (
+          <table>
+            <tbody>
+              {data.report.checks.map((c) => (
+                <tr key={c.id}>
+                  <td>{c.name}</td>
+                  <td className={`num status-${c.status}`}>{c.display}</td>
+                  <td style={{ textAlign: "right" }}><span className={`pill status-${c.status}`}>{VERDICT[c.status]}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <p className="lede" style={{ marginTop: 10 }}>
+          <Link to={`/earnings/${symbol}`}>See the ratios and the filings behind them</Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/** The public demo only carries SEC data, so it leads with that and previews the rest. */
+function DemoTicker({ data }: { data: TickerView }) {
+  return (
+    <div className="tiles">
+      <InsiderTile p={data.panels.insider} />
+      <EarningsSummaryTile symbol={data.symbol} />
+      <section className="tile span-12" aria-label="Full terminal preview">
+        <header>
+          <h2>Running locally, every tile fills in</h2>
+          <span className="provenance">Preview with sample data</span>
+        </header>
+        <p className="lede">
+          With your own keys Mosaic adds prices, options, news sentiment, congressional trades, prediction-market
+          odds, satellite scenes and your position. <a href="https://github.com/LUCLO5/mosaic#quick-start">Set it up in two minutes</a>.
+        </p>
+        <img src={`${import.meta.env.BASE_URL}preview.png`} alt="Mosaic ticker page with every source connected, using sample data"
+          style={{ width: "100%", borderRadius: 2, display: "block" }} loading="lazy" />
+      </section>
+    </div>
+  );
+}
+
 export function TickerPage() {
   const { symbol = "" } = useParams();
   const { data, error, loading } = useAsync(() => api.ticker(symbol), [symbol]);
@@ -272,6 +328,7 @@ export function TickerPage() {
         </div>
       )}
       <MosaicBar panels={P} />
+      {DEMO ? <DemoTicker data={data} /> : (
       <div className="tiles">
         {price?.status === "ok" ? (
           <PriceTile p={price} />
@@ -294,10 +351,6 @@ export function TickerPage() {
         <OddsTile p={P.odds} />
         <SatelliteTile p={P.imagery} view={data} />
       </div>
-      {DEMO && (
-        <p className="faint" style={{ marginTop: 14 }}>
-          The public demo shows only SEC EDGAR data. Run Mosaic locally to light up every tile.
-        </p>
       )}
     </>
   );

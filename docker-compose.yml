@@ -1,0 +1,26 @@
+# docker compose up  ->  open http://localhost:5173
+services:
+  api:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Your watchlist.toml and mcp_sources.toml are read from the repo folder (both optional).
+      WATCHLIST_PATH: /config/watchlist.toml
+      MCP_SOURCES_PATH: /config/mcp_sources.toml
+    volumes:
+      - mosaic-data:/data
+      - .:/config:ro
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  mosaic-data:

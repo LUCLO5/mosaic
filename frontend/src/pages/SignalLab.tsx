@@ -207,7 +207,13 @@ export function SignalLab() {
           <button className="primary" type="submit" disabled={running || !symbol}>
             {running ? "Testing..." : "Run back-test"}
           </button>
-          {DEMO && <p className="help faint" style={{ fontSize: 12.5 }}>The demo shows precomputed results with default settings.</p>}
+          {DEMO && (
+            <p className="help faint" style={{ fontSize: 12.5 }}>
+              {index.data?.symbols.find((s) => s.symbol === symbol)?.backtests.length
+                ? "The demo shows precomputed results with default settings."
+                : "Back-tests need price history, which the demo can't republish. Run Mosaic locally to test any signal."}
+            </p>
+          )}
         </form>
         <div>
           {error && <div className="error">{error}</div>}

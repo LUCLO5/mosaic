@@ -1,0 +1,31 @@
+# Copy to mcp_sources.toml to plug MCP servers in as Mosaic sources, with no Python.
+# Each [[source]] maps ONE tool to ONE kind of data:
+#   prices, news, options, insider, congress, earnings, financials, odds, imagery, positions
+#
+# Mosaic only calls the tool you name. For a brokerage server, name a read-only tool.
+
+# Example: positions from a brokerage MCP server over streamable HTTP.
+# [[source]]
+# name = "robinhood"
+# kind = "positions"
+# url = "https://your-mcp-server.example.com/mcp"
+# headers = { Authorization = "Bearer YOUR_TOKEN" }
+# tool = "get_positions"
+# rows_path = "positions"          # where the list of rows lives in the tool's JSON result
+# symbol_field = "symbol"          # keep only the requested ticker
+# [source.columns]                 # rename the tool's fields to Mosaic's column names
+# quantity = "qty"
+# average_buy_price = "avg_entry"
+# equity = "market_value"
+
+# Example: news from a local MCP server started over stdio.
+# [[source]]
+# name = "my-news"
+# kind = "news"
+# command = ["npx", "-y", "some-news-mcp-server"]
+# tool = "search_news"
+# args = { query = "{symbol}", limit = 20 }
+# rows_path = "articles"
+# [source.columns]
+# headline = "title"
+# published_at = "published"

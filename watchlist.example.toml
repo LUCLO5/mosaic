@@ -1,0 +1,20 @@
+# Copy to watchlist.toml. One [[site]] per place you want satellite imagery of.
+# Mosaic never guesses locations: you decide which site matters for a ticker.
+
+[[site]]
+symbol = "TSLA"
+name = "Gigafactory Texas"
+lat = 30.2216
+lon = -97.6170
+
+[[site]]
+symbol = "NVDA"
+name = "Santa Clara headquarters"
+lat = 37.3708
+lon = -121.9643
+
+[[site]]
+symbol = "WMT"
+name = "Bentonville supercenter parking lot"
+lat = 36.3539
+lon = -94.2185

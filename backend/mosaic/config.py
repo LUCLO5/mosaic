@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,7 +26,7 @@ class Settings(BaseSettings):
     enable_kalshi: bool = True
 
     # Synthetic data for trying Mosaic without any keys. Clearly labeled in the UI.
-    sample_data: bool = False
+    sample_data: bool = Field(False, validation_alias=AliasChoices("MOSAIC_SAMPLE_DATA", "SAMPLE_DATA", "sample_data"))
 
     # Files
     cache_path: Path = Path("~/.mosaic/cache.duckdb")

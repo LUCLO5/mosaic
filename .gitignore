@@ -22,3 +22,5 @@ frontend/public/data/
 .DS_Store
 .idea/
 .vscode/
+build/
+dist/
