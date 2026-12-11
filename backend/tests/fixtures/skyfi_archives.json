@@ -1,0 +1,61 @@
+{
+ "request": {},
+ "archives": [
+  {
+   "archiveId": "a1",
+   "identifier": "x",
+   "provider": "SATELLOGIC",
+   "constellation": "NEWSAT",
+   "productType": "DAY",
+   "platformResolution": 70,
+   "resolution": "VERY HIGH",
+   "captureTimestamp": "2026-10-02T16:20:11+00:00",
+   "cloudCoveragePercent": 3.5,
+   "offNadirAngle": 12,
+   "footprint": "POLYGON((0 0,1 0,1 1,0 1,0 0))",
+   "minSqKm": 5,
+   "maxSqKm": 100,
+   "priceForOneSquareKm": 10,
+   "priceForOneSquareKmCents": 1000,
+   "priceFullScene": 250,
+   "fullSceneOnly": false,
+   "openData": false,
+   "totalAreaSquareKm": 25,
+   "deliveryTimeHours": 12,
+   "thumbnailUrls": {
+    "300x300": "https://example.com/t1.png"
+   },
+   "gsd": 0.7,
+   "tilesUrl": null
+  },
+  {
+   "archiveId": "a2",
+   "identifier": "y",
+   "provider": "SENTINEL2",
+   "constellation": "SENTINEL2",
+   "productType": "MULTISPECTRAL",
+   "platformResolution": 1000,
+   "resolution": "LOW",
+   "captureTimestamp": "2026-11-20T16:01:00+00:00",
+   "cloudCoveragePercent": 0,
+   "offNadirAngle": 0,
+   "footprint": "POLYGON((0 0,1 0,1 1,0 1,0 0))",
+   "minSqKm": 100,
+   "maxSqKm": 1000,
+   "priceForOneSquareKm": 0,
+   "priceForOneSquareKmCents": 0,
+   "priceFullScene": 0,
+   "fullSceneOnly": false,
+   "openData": true,
+   "totalAreaSquareKm": 100,
+   "deliveryTimeHours": 1,
+   "thumbnailUrls": {
+    "300x300": "https://example.com/t2.png"
+   },
+   "gsd": 10,
+   "tilesUrl": null
+  }
+ ],
+ "nextPage": null,
+ "total": 2
+}

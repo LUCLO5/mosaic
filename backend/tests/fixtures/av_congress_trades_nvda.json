@@ -1,0 +1,52 @@
+{
+ "symbol": "NVDA",
+ "bioguide_id": "",
+ "trades": [
+  {
+   "chamber": "HOUSE",
+   "politician": "Hon. Maria Elvira Salazar",
+   "bioguide_id": "S000168",
+   "politician_canonical": "Maria Elvira Salazar",
+   "party": "R",
+   "state": "FL",
+   "state_district": "FL27",
+   "symbol": "NVDA",
+   "ticker_reported": "NVDA",
+   "ticker_source": "reported",
+   "asset_name": "NVIDIA Corporation - Common Stock (NVDA) [ST]",
+   "asset_type_code": "ST",
+   "transaction_type": "BUY",
+   "transaction_date": "2026-11-30",
+   "notification_date": "2026-12-01",
+   "amount_min": "1001.00",
+   "amount_max": "15000.00",
+   "owner_code": "SELF",
+   "filing_status": "NEW",
+   "filed_date": "2026-12-08"
+  },
+  {
+   "chamber": "HOUSE",
+   "politician": "Hon. John J Mr McGuire III",
+   "bioguide_id": "M001239",
+   "politician_canonical": "John J. McGuire III",
+   "party": "R",
+   "state": "VA",
+   "state_district": "VA05",
+   "symbol": "NVDA",
+   "ticker_reported": "NVDA",
+   "ticker_source": "reported",
+   "asset_name": "NVIDIA Corporation - Common Stock (NVDA) [ST]",
+   "asset_type_code": "ST",
+   "transaction_type": "SELL",
+   "transaction_date": "2026-11-12",
+   "notification_date": "2026-12-04",
+   "amount_min": "1001.00",
+   "amount_max": "15000.00",
+   "owner_code": "SPOUSE",
+   "filing_status": "NEW",
+   "filed_date": "2026-12-08"
+  }
+ ],
+ "trades_total_count": 2,
+ "trades_truncated": false
+}

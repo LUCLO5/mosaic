@@ -1,0 +1,64 @@
+{
+ "items": "2",
+ "sentiment_score_definition": "x <= -0.35: Bearish; -0.35 < x <= -0.15: Somewhat-Bearish; -0.15 < x < 0.15: Neutral; 0.15 <= x < 0.35: Somewhat_Bullish; x >= 0.35: Bullish",
+ "relevance_score_definition": "0 < x <= 1, with a higher score indicating higher relevance.",
+ "feed": [
+  {
+   "title": "IBM unveils new mainframe",
+   "url": "https://example.com/ibm-mainframe",
+   "time_published": "20261210T143000",
+   "authors": [
+    "A. Writer"
+   ],
+   "summary": "IBM introduced a new mainframe.",
+   "banner_image": null,
+   "source": "Example News",
+   "category_within_source": "n/a",
+   "source_domain": "example.com",
+   "topics": [
+    {
+     "topic": "Technology",
+     "relevance_score": "1.0"
+    }
+   ],
+   "overall_sentiment_score": 0.21,
+   "overall_sentiment_label": "Somewhat-Bullish",
+   "ticker_sentiment": [
+    {
+     "ticker": "IBM",
+     "relevance_score": "0.91",
+     "ticker_sentiment_score": "0.402",
+     "ticker_sentiment_label": "Bullish"
+    },
+    {
+     "ticker": "MSFT",
+     "relevance_score": "0.1",
+     "ticker_sentiment_score": "0.01",
+     "ticker_sentiment_label": "Neutral"
+    }
+   ]
+  },
+  {
+   "title": "Tech stocks slip",
+   "url": "https://example.com/tech-slip",
+   "time_published": "20261209T090500",
+   "authors": [],
+   "summary": "Broad tech selloff.",
+   "banner_image": null,
+   "source": "Example Wire",
+   "category_within_source": "n/a",
+   "source_domain": "example.com",
+   "topics": [],
+   "overall_sentiment_score": -0.2,
+   "overall_sentiment_label": "Somewhat-Bearish",
+   "ticker_sentiment": [
+    {
+     "ticker": "IBM",
+     "relevance_score": "0.2",
+     "ticker_sentiment_score": "-0.18",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    }
+   ]
+  }
+ ]
+}
